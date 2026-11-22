@@ -1,46 +1,45 @@
-/* Note
-   Feel free to use classes from past classwork and practical activities.  You may also create new classes.  
-   If you wish to use objects from Unit 1, you can use cloneNode( ) to duplicate them.  As an added bonus you 
-   can also incorporate classes that have animations integrated into them. 
-*/
-
-/* Challenge 1
-   Add appropriate classes to use as objects in your maze.  Choose characters to represent these objects and 
-   position them in the maze.   In Challenge 3 and 4, you will generate the maze along with any other object 
-   you chose to put in the maze.  Get Creative!
-*/
-
 let maze = [
-  "xxxx-xxxxxxxxxxxxxxxxx",
-  "x--o-----------------x",
-  "x--------------------x",
-  "x--------------------x",
-  "x--------------------x",
-  "x--------------------x",
-  "x--------------------x",
-  "x----------------o---x",
-  "x---------------oo---x",
-  "x----------------o-oox",
-  "x----------------o----",
-  "xxxxxxxxxxxxxxxxxxxxxx",
+  "ooooooooooooo-------oooooooooooo",
+  "oxxxxxxxxxxxxxx---xxxxxxxxxxxxxo",
+  "ox------------x---x-----------xo",
+  "ox-xx-xxxxxx-xx---xxx-xxx-xxxxxo",
+  "ox-xx------x--------x-x-x-----xo",
+  "ox-xxxxxxx-xxxxx-xx-x-x-x-xxx-xo",
+  "ox--x----x----x---x---x---x-x-xo",
+  "oxxxxx-xxxxxx-x-T-x-xxxxxxx-x-xo",
+  "ox---x---x----x---x-----------xo",
+  "ox-T---x------xxxxx-xxxxx-xxxxxo",
+  "ox-xxxxxxxx-x-x-T---------x---xo",
+  "ox----------x-----xxxxxxxxx---xo",
+  "ox-xxxxxxxxxxxxxx-----x-------xo",
+  "ox--------x-----xxxxx-x-xxxxx-xo",
+  "ox-xxxxxx-x-xxx-------x-x-----xo",
+  "ox-----xTxxx--xxxxxxx---x-xxx-xo",
+  "ox-xxx-x--x----------xxxx-x---xo",
+  "ox-x---x-xx-xxxxxx-x--xxxxxxxxxo",
+  "ox-xxx-x-x--x----x-xx-x---x---xo",
+  "ox--x-------x--x----x---x---x---",
+  "oxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxo",
+  "oooooooooooooooooooooooooooooooo",
 ];
-
-/* Challenge 2
-   Add appropriate classes to use as objects in your map.  Choose characters to represent these objects and position them on the map.   In Challenge 5 and 6, you will generate the map using the character representation of the objects you chose to place in the world. Get Creative!
-*/
-
 let scene;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   for(let r = 0; r < maze.length; r++){
-    /* Challenge 3
-      Choose a technique to traverse the each character in the string.
-    */ 
-    /* Challenge 4
-       Make an appropriate decision based on the characters you chose to enter 
-       in the maze.  Create an instance of the corresponding object.
-    */
+    let row = maze[r];
+    let cols = row.split("");
+    for(let c = 0; c < cols.length; c++){
+      if(cols[c] == "x"){
+        new Bush(c,1,r)
+      }
+      else if(cols[c] == "T"){
+        new Tree(c,1,r);
+      }else if(cols[c]=="o"){
+        new Rock(c,1,r)
+      }
+    }
+    
   }
 
 })
