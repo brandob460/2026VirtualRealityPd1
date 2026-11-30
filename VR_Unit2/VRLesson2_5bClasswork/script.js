@@ -15,16 +15,17 @@ window.addEventListener("DOMContentLoaded",function() {
     let x = rnd(-20,20);
     let z = rnd(-20,20);
     let snowman = new Snowman(x,z);
-    snowmen.push(snowman);
+    // snowmen.push(snowman);
   }
 
   //Challenge 1: Create an array to store 20 clouds in random positions
   cloud = new Cloud(-5,10,-1);
   for(let i = 0; i < 20; i++){
     let x = rnd(-20,20);
-    let y = rnd(-20,20);
+    let y = rnd(5,20);
     let z = rnd(-20,20);
-    let cloud = new Cloud(x,y,z);
+    let speed = rnd(1,5)/ 100;
+    let cloud = new Cloud(x,y,z,speed);
     clouds.push(cloud);
   }
 
@@ -32,10 +33,10 @@ window.addEventListener("DOMContentLoaded",function() {
   loop();
 })
 
-function loop(){
-  for(let snowman of snowmen){
-    snowman.spin();
-  }
+// function loop(){
+//   for(let snowman of snowman){
+//     snowman.spin();
+//   }
 
   //Challenge 2: Traverse your array of clouds and make each cloud fly
 function loop(){
@@ -46,4 +47,4 @@ function loop(){
   //Challenge 4: Traverse your array of snowflakes and make each snowflake fall
   
   window.requestAnimationFrame( loop );
-}
+// }
